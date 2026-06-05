@@ -1,35 +1,37 @@
 """
 main.py — Pipeline Entry Point
-===============================
-This is the single entry point for the entire data engineering pipeline.
-Running this file executes all pipeline steps in sequence.
-
-In production at companies like GE Healthcare, this file would be
-triggered by an orchestration tool like Apache Airflow or Prefect
-on a scheduled basis (e.g., every night at midnight).
+================================
+The single entry point for the entire Titanic Data Engineering pipeline.
+Every step is called from here in the correct sequence.
 """
 
 import sys
-from loguru import logger
+from src.utils.logger import pipeline_logger as logger
+from src.ingestion.data_loader import load_raw_data
 
 
 def main():
     """
     Master orchestration function.
     Calls each pipeline step in the correct order.
-    Steps will be added here as we build each module.
     """
-    logger.info("=" * 60)
-    logger.info("Titanic Data Engineering Pipeline — STARTED")
-    logger.info("=" * 60)
+    logger.info("=" * 55)
+    logger.info("   Titanic Data Engineering Pipeline — STARTED")
+    logger.info("=" * 55)
 
-    # Steps will be added here one by one as we build them:
-    # Step 1: Data Ingestion     (coming next)
-    # Step 2: EDA                (after ingestion)
-    # Step 3: Data Quality       (after EDA)
-    # ...and so on
+    # ── Step 1: Data Ingestion ───────────────────────────────────────
+    logger.info("STEP 1: Data Ingestion")
+    df_raw, ingestion_metadata = load_raw_data()
 
-    logger.info("Pipeline setup complete. Ready for Step 1: Data Ingestion.")
+    # Quick sanity check — print first 5 rows to confirm data loaded
+    logger.info(f"Preview of loaded data (first 3 rows):\n{df_raw.head(3)}")
+    logger.info(f"DataFrame shape: {df_raw.shape}")
+    logger.info(f"Column names: {df_raw.columns.tolist()}")
+
+    # ── Step 2 onwards: Coming in next sessions ─────────────────────
+    logger.info("=" * 55)
+    logger.info("   Pipeline STEP 1 complete. Awaiting next step.")
+    logger.info("=" * 55)
 
 
 if __name__ == "__main__":
