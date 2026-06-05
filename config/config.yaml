@@ -1,0 +1,38 @@
+# ============================================================
+# config.yaml — Central Configuration File
+# All project settings are managed here.
+# Never hardcode these values inside Python scripts.
+# ============================================================
+
+project:
+  name: "Titanic Data Engineering Project"
+  version: "1.0.0"
+  author: "Your Name"
+  environment: "development"   # Options: development, staging, production
+
+paths:
+  raw_data:        "data/raw/titanic.csv"
+  processed_data:  "data/processed/"
+  cleaned_data:    "data/cleaned/"
+  feature_data:    "data/features/"
+  validated_data:  "data/validated/"
+  archive_data:    "data/archive/"
+  reports:         "reports/"
+  logs:            "logs/"
+
+data:
+  target_column:   "Survived"
+  id_column:       "PassengerId"
+  separator:       ","
+  encoding:        "utf-8"
+
+quality:
+  missing_threshold:    0.30    # Drop column if >30% values are missing
+  outlier_std_factor:   3.0     # Flag values beyond 3 standard deviations
+  duplicate_subset:     null    # null = check all columns for duplicates
+
+logging:
+  level:    "INFO"              # Options: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format:   "{time} | {level} | {message}"
+  rotation: "10 MB"            # Rotate log file when it reaches 10 MB
+  retention: "30 days"

@@ -1,0 +1,31 @@
+# Virtual environment — never commit this
+venv/
+.venv/
+
+# Sensitive secrets
+.env
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Log files (auto-generated)
+logs/*.log
+
+# Large data files (store these separately, not in Git)
+data/raw/*.csv
+data/processed/
+data/cleaned/
+data/features/
+data/validated/
+
+# VS Code settings
+.vscode/
+
+# OS generated files
+.DS_Store
+Thumbs.db
